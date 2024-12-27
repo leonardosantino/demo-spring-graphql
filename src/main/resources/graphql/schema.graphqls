@@ -1,0 +1,43 @@
+type Mutation {
+  saveProduct(input: ProductInput!): Product
+  saveSeller(input: SellerInput!): Seller
+
+  deleteProductById(id: ID!): Boolean
+}
+
+type Query {
+  findProducts: [Product!]!
+  findProductById(id: ID!): Product
+
+  findSellers: [Seller!]!
+  findSellerById(id: ID!): Seller
+}
+
+type Seller {
+  id: ID!
+  name: String!
+  products: [Product!]!
+}
+
+type Product {
+  id: ID!
+  name: String!
+  price: Float!
+  tags: [String!]!
+  seller: Seller!
+}
+
+input ProductInput {
+  name: String!
+  price: Float!
+  tags: [String!]!
+  seller: SellerIdInput!
+}
+
+input SellerIdInput {
+    id: ID!
+}
+
+input SellerInput {
+  name: String!
+}
