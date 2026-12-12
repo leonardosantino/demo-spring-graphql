@@ -1,1 +1,1 @@
-# graphql-java
+# Spring GraphQL
